@@ -112,14 +112,14 @@ results and what remains unchecked.
 - [Development and environment setup](./docs/development.md)
 - [API route reference](./docs/api.md)
 - [Milestones and verification log](./docs/verification.md)
-- [Contribution guide and pull-request workflow](./docs/CONTRIBUTING.md)
+- [Contribution guide and main-only workflow](./docs/CONTRIBUTING.md)
 - [Security guidance](./docs/SECURITY.md)
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
-before opening a pull request. The intended workflow is: create a focused
-branch, run the documented checks, open a PR for maintainer review, wait for
-approval, and merge only after approval and required checks pass.
+Contributions are welcome. This repository currently uses a main-only
+maintainer workflow: changes are reviewed and committed directly to `main`.
+If you do not have direct write access, open an issue to coordinate a change
+with the maintainer; do not create a branch or pull request.
 
 Vestra.ai is licensed under the [MIT License](./LICENSE).

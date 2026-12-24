@@ -23,7 +23,7 @@ claim that every product feature is integration-tested.
 | Gemini provider | Configuration/runtime inspection | NOT RUN | Requires a valid API key and live external provider; no credential was used for this verification. |
 | Android / iOS native builds | Platform prerequisite check | NOT RUN | JDK and Android SDK are unavailable in this environment; iOS requires macOS/Xcode. |
 | Full browser-to-database smoke test | Requires API + PostgreSQL | BLOCKED | No live end-to-end test was run. |
-| Pull request | GitHub repository inspection | PENDING | The target repository was empty with no `main` ref. A secret-safe `.gitignore` bootstrap to `main` was approved to establish a base for the review PR. |
+| Repository cleanup | GitHub branches and pull requests | PASS | Only `main` remains and there are no open PRs. PRs #1 and #2 are merged; GitHub retains merged PR history and does not allow deleting those records. |
 
 Docker CLI and Compose were installed, but the Docker Desktop Linux Engine named
 pipe was unavailable. No database container or migration was run. The API
