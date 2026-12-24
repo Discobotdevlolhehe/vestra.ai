@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: vestra_ai
+      POSTGRES_USER: vestra
+      POSTGRES_PASSWORD: vestra
+    ports:
+      - "5432:5432"
+    volumes:
+      - vestra_postgres:/var/lib/postgresql/data
+
+volumes:
+  vestra_postgres:

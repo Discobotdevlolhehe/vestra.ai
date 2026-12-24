@@ -1,0 +1,91 @@
+VESTRA.AI - PROJECT MILESTONES
+
+MILESTONE 1 - FOUNDATION
+Status: Implemented; live database verification pending
+
+- Vue 3, TypeScript, and Ionic/Capacitor-compatible web application
+- Node.js, Express, and TypeScript API
+- PostgreSQL and Prisma
+- Docker development database
+- Initial database schema and migration
+- Health endpoint and API connectivity
+- Responsive application shell
+
+Verification:
+- API and web production builds pass (`npm run build`).
+- The API health test passes (`npm test`).
+- Prisma Client generation passes.
+- Migrations and the live web-to-API/database path were not verified because
+  Docker Desktop was unavailable during final verification.
+
+
+MILESTONE 2 - ACCOUNTS AND STYLE PROFILE
+Status: Core API implemented; database-backed acceptance tests pending
+
+- Email/password account registration and login
+- Password hashing and authenticated sessions
+- Authenticated account endpoint
+- Style-profile create and update operations
+- Body type, climate, budget, and style preferences
+- Profile form and authenticated navigation in the web app
+- Account sign-out
+- Input validation and protected API routes
+
+Verification:
+- Registration/login, bcrypt hashing, JWT issuance, profile routes, and request
+  validation are implemented and TypeScript builds successfully.
+- Existing tests verify that unauthenticated requests are denied; they do not
+  exercise registration, login, profile persistence, or cross-user access
+  against PostgreSQL.
+
+
+MILESTONE 3 - WARDROBE AND OUTFIT PLANNING
+Status: Partial
+
+- Clothing metadata create/read/update/delete API
+- Wardrobe categories and availability statuses
+- Outfit plan creation
+- Occasion and mood selection
+- Weekly schedule
+- Outfit accept/reject actions
+- Recommendation explanations
+
+Not implemented: clothing image upload, outfit swap/reschedule, and an
+immediate replacement suggestion that excludes rejected items. The API can
+generate a seven-day plan, but database-backed behavior has not been tested by
+the current suite.
+
+
+MILESTONE 4 - AI PERSONALIZATION
+Status: Partial
+
+- Gemini API integration
+- Conversational outfit fine-tuning
+- Accepted and rejected preference signals
+- Basic wardrobe-category purchase-gap suggestions and wishlist API
+
+Implemented: optional Gemini chat with wardrobe/profile context. Not
+implemented: image attribute suggestions, inspiration-board API,
+preference-learning logic, budget-aware/live product recommendations, and
+garment disposal/alteration workflows. Gemini calls require a server-side API
+key and were not exercised by the current tests.
+
+
+MILESTONE 5 - AUTOMATION AND DATA SAFETY
+Status: Partial
+
+- Daily and weekly notifications
+- Notification preferences (quiet-hour fields are stored but not enforced)
+- Daily/weekly in-app reminders (jobs are polled by the API process)
+- Account-scoped persistence through the shared API/database
+- Data export
+- Account deletion
+- Android Capacitor project
+
+Not implemented: operating-system push, quiet-hours enforcement, calendar
+integration, image storage, automated backup/restore, and an iOS project.
+Scheduled jobs are polled by the API process. The current test suite does not
+verify scheduling, deduplication, export/deletion persistence, or native builds.
+
+See [docs/verification.md](./docs/verification.md) for the detailed milestone
+validation matrix and final command log.

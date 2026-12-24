@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  passwordHash String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  styleProfile StyleProfile?
+  wardrobeItems WardrobeItem[]
+  outfitPlans OutfitPlan[]
+  inspirationBoards InspirationBoard[]
+  chatSessions ChatSession[]
+  preferenceSignals PreferenceSignal[]
+  purchaseWishlist PurchaseWishlist[]
+  notificationPreference NotificationPreference?
+  notifications Notification[]
+  scheduledJobs ScheduledJob[]
+}
+
+model NotificationPreference {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  enabled        Boolean  @default(true)
+  dailyTime      String   @default("08:00")
+  weeklyDay      Int      @default(1)
+  weeklyTime     String   @default("09:00")
+  quietHoursStart String?
+  quietHoursEnd   String?
+  timezone       String   @default("UTC")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  kind      String
+  sentAt    DateTime @default(now())
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, sentAt])
+  @@index([userId, readAt])
+}
+
+model ScheduledJob {
+  id          String   @id @default(cuid())
+  userId      String
+  kind        String
+  scheduledAt DateTime
+  status      String   @default("pending")
+  lastError   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, scheduledAt])
+  @@index([status, scheduledAt])
+}
+
+model StyleProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  bodyType       String?
+  climate        String?
+  budgetRange    String?
+  size           String?
+  fitPreference  String?
+  comfortRestrictions String[]
+  preferredStyles String[]
+  dislikedStyles String[]
+  preferredColors String[]
+  dislikedColors String[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WardrobeItem {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  category    String
+  color       String?
+  pattern     String?
+  material    String?
+  size        String?
+  fit         String?
+  season      String[]
+  warmth      String?
+  condition   String   @default("good")
+  status      String   @default("available")
+  purchaseDate DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images WardrobeItemImage[]
+  outfitItems OutfitItem[]
+
+  @@index([userId, status])
+  @@index([userId, category])
+}
+
+model WardrobeItemImage {
+  id        String   @id @default(cuid())
+  itemId    String
+  imageUrl  String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  item WardrobeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model Occasion {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  outfitPlans OutfitPlan[]
+}
+
+model OutfitPlan {
+  id          String   @id @default(cuid())
+  userId      String
+  occasionId  String?
+  planDate    DateTime
+  mood        String?
+  status      String   @default("suggested")
+  explanation String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  occasion Occasion? @relation(fields: [occasionId], references: [id])
+  items    OutfitItem[]
+
+  @@unique([userId, planDate])
+  @@index([userId, planDate])
+}
+
+model OutfitItem {
+  id       String @id @default(cuid())
+  planId   String
+  itemId   String
+  position Int    @default(0)
+
+  plan OutfitPlan   @relation(fields: [planId], references: [id], onDelete: Cascade)
+  item WardrobeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, itemId])
+}
+
+model InspirationBoard {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images InspirationImage[]
+}
+
+model InspirationImage {
+  id        String   @id @default(cuid())
+  boardId   String
+  imageUrl  String
+  tags      String[]
+  occasion  String?
+  vibe      String?
+  createdAt DateTime @default(now())
+
+  board InspirationBoard @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  @@index([boardId])
+}
+
+model ChatSession {
+  id        String        @id @default(cuid())
+  userId    String
+  title     String        @default("Style chat")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages ChatMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  sessionId String
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}
+
+model PreferenceSignal {
+  id        String   @id @default(cuid())
+  userId    String
+  itemId    String?
+  signalType String
+  value     String
+  source    String   @default("outfit")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([itemId])
+}
+
+model PurchaseWishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  category  String
+  reason    String
+  budget    String?
+  status    String   @default("considering")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
