@@ -10,6 +10,7 @@ labelled and are not claims of working functionality.
 - [Milestones and final verification log](./verification.md)
 - [Contributing and pull requests](./CONTRIBUTING.md)
 - [Security and responsible disclosure](./SECURITY.md)
+- [MIT License](../LICENSE)
 
 The top-level [milestones.txt](../milestones.txt) is a short status summary.
 The former [PROJECT_DOCUMENTATION.md](../PROJECT_DOCUMENTATION.md) is retained
