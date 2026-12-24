@@ -56,8 +56,7 @@ private wardrobe data, or production database contents.
 
 ## Project status and license
 
-There is currently no `LICENSE` file or configured contribution automation.
-The project owner must select and add a license before publicly distributing
-the source, and configure repository branch protections and required checks
-after the project has a GitHub remote. Until then, this guide describes the
-proposed review process, not an active GitHub enforcement policy.
+The project is licensed under the [MIT License](../LICENSE). There is not yet
+configured CI automation, branch protection, or required checks; maintainers
+should enable those repository settings. Until then, this guide describes the
+review process but does not claim that GitHub enforces it.

@@ -122,6 +122,4 @@ before opening a pull request. The intended workflow is: create a focused
 branch, run the documented checks, open a PR for maintainer review, wait for
 approval, and merge only after approval and required checks pass.
 
-There is no `LICENSE` file yet. The project owner must choose and add a license
-before distributing the code as open source; do not assume that public
-availability grants permission to reuse it.
+Vestra.ai is licensed under the [MIT License](./LICENSE).
