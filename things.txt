@@ -1,0 +1,324 @@
+Vestra.ai - Personal Wardrobe and Outfit Planner
+
+1. PROJECT SUMMARY
+
+Vestra.ai is a personal style assistant that organizes a user's owned clothing,
+creates weekly outfit plans, learns the user's preferences, and makes practical
+fashion recommendations. The app should use only clothes owned by the user for
+routine outfit suggestions unless the user asks for purchase recommendations.
+
+The assistant should help the user decide what to wear, what to buy, what to
+keep, and what to donate or alter.
+
+
+2. PRIMARY OBJECTIVES
+
+- Build a digital wardrobe from photos uploaded by the user.
+- Generate a complete outfit plan for each day of the week.
+- Adapt outfits to the user's occasion, body type, mood, style preferences,
+  climate, and existing wardrobe.
+- Learn from user reactions and improve future recommendations.
+- Help the user discover suitable clothing without encouraging unnecessary
+  or impulsive purchases.
+- Provide an easy way to manage unsuitable, damaged, or unwanted clothes.
+- Support backups, notifications, scheduling, and future cross-device sync.
+
+
+3. TARGET USERS
+
+- People who want daily outfit help.
+- People who do not want to make outfit decisions repeatedly.
+- People who own many clothes but find it difficult to organize or combine them.
+- People who want purchase advice tailored to their body type and personal taste.
+- People who want a private, conversational fashion assistant.
+
+
+4. CORE FEATURES
+
+4.1 Digital Wardrobe
+
+- Allow the user to upload or capture clothing photos.
+- Identify the item type, color, pattern, material, season, warmth, style,
+  and approximate fit.
+- Store item name, brand, purchase date, size, condition, and notes.
+- Allow users to manually correct incorrectly identified attributes.
+- Organize clothes into categories such as tops, bottoms, dresses, outerwear,
+  footwear, accessories, and formal wear.
+- Mark items as available, borrowed, in laundry, reserved, damaged,
+  unsuitable, or donated.
+- Track outfit and wear frequency.
+
+4.2 Style Profile
+
+- Collect the user's:
+  - Body type
+  - Preferred colors
+  - Disliked colors
+  - Preferred and disliked styles
+  - Common occasions
+  - Climate and region
+  - Size and fit preferences
+  - Comfort restrictions
+  - Budget
+  - Fashion goals
+- Allow the user to update preferences at any time.
+- Keep body measurements private and optional.
+- Let the user replace, merge, or correct preference entries.
+- Use only the necessary profile data to generate recommendations.
+
+4.3 Mood and Occasion Planning
+
+- Ask for the occasion before creating an outfit.
+- Support common occasions such as date night, formal event, party, office,
+  casual outing, gym, travel, wedding, and at-home wear.
+- Support mood and vibe choices such as comfortable, bold, elegant,
+  minimal, playful, professional, romantic, and relaxed.
+- Combine occasion, weather, mood, calendar events, and owned clothes.
+- Avoid repeating recently used outfits unless the user requests it.
+
+4.4 Weekly Outfit Schedule
+
+- Automatically generate one plan for each day of a selected week.
+- Link plans to calendar events and occasions when available.
+- Create a routine or "playlist" of complete outfits.
+- Include top, bottom, footwear, and optional accessories or outerwear.
+- Show the reason for each recommendation.
+- Allow users to accept, reject, swap, or reschedule an outfit.
+- Automatically offer extra recommendations when an item or outfit is rejected.
+- Store the user's final choices for future learning.
+
+4.5 Conversational Assistant
+
+- Allow the user to chat with the AI to fine-tune outfits.
+- Example requests:
+  - "Make this more formal."
+  - "I do not want to wear tight clothes today."
+  - "Use my new black trousers."
+  - "Suggest a date-night outfit under a simple budget."
+- Preserve relevant conversation context within a session.
+- Clearly separate AI suggestions from confirmed wardrobe information.
+- Ask clarifying questions when information is ambiguous.
+- Allow the user to undo or reset AI-generated changes.
+
+4.6 Pinterest and Inspiration Library
+
+- Allow users to upload or save reference styles and inspiration images.
+- Organize inspiration into boards or custom collections.
+- Tag each image with occasion, season, color, vibe, and silhouette.
+- Ask the user to approve automatically identified tags.
+- Compare saved inspiration with clothing already owned.
+- Highlight missing pieces and estimate whether a purchase is useful.
+
+4.7 Shopping Recommendations
+
+- Recommend purchases only when a clear wardrobe gap exists.
+- Match recommendations to body type, style preferences, climate,
+  color palette, budget, and existing clothes.
+- Prefer versatile items that can be used in multiple outfits.
+- Estimate cost per wear and remaining wardrobe coverage.
+- Show a clear reason for each purchase recommendation.
+- Keep a user-defined purchase budget and wishlist.
+- Allow the user to mark purchased items, which should become wardrobe items.
+- Do not present a recommendation as available if it is not verified.
+
+4.8 Clothing Alteration and Disposal
+
+- Help identify whether an item should be kept, altered, repaired,
+  donated, recycled, or discarded.
+- Check if alteration is useful before recommending it.
+- Assess fit, material, condition, sentimental value, age, cost,
+  wear frequency, and suitability for the user's lifestyle.
+- Only recommend alteration when the item is merely too large or too small
+  or does not match the user's confirmed style goal.
+- Do not recommend alteration if the fabric, construction, or cost makes
+  alteration impractical.
+- Ask the user to confirm all keep, donate, recycle, repair, and discard actions.
+- Never automatically donate or delete an item.
+- Use examples such as retaining a rare sentimental item but archiving it
+  from normal outfit recommendations when it is uncomfortable or unsuitable.
+
+Example: A very old, cheap, thick, maroon velvet Avengers T-shirt may be
+considered donate-worthy when it is too tight, uncomfortable for casual wear,
+out of season, and not aligned with the user's style.
+
+
+5. PERSONALIZATION AND LEARNING
+
+- Learn from accepted outfits, rejected outfits, swaps, and follow-up corrections.
+- Store positive and negative feedback as preference signals rather than silently
+  overwriting all preferences.
+- Respect explicit preferences over inferred preferences.
+- Provide a way to view and delete learned preferences.
+- Avoid repeatedly recommending items that the user consistently rejects.
+- Analyze:
+  - Preferred outfit combinations
+  - Common occasion types
+  - Repeatedly ignored recommendations
+  - Mood and weather patterns
+  - Wear frequency and laundry cycles
+- Improve recommendations over time without exposing private profile data.
+
+
+6. NOTIFICATIONS AND AUTOMATION
+
+- Send a daily outfit reminder at a configurable time.
+- Notify the user before important calendar events.
+- Send a weekly plan generated for the next week.
+- Remind the user to update laundry and item availability.
+- Notify the user when a saved wishlist item matches the budget or a wardrobe gap.
+- Require permission before sending notifications.
+- Allow notification frequency and quiet hours to be configured.
+- Provide a system to queue, retry, and cancel scheduled notifications.
+
+
+7. BACKUP, SYNC, AND DATA SAFETY
+
+- Automatically back up server data.
+- Support account-based restoration and cross-device synchronization.
+- Allow the user to export their wardrobe, preferences, and schedule.
+- Allow the user to delete individual items or permanently delete their account.
+- Encrypt sensitive data and use HTTPS for all API communication.
+- Store images in private object storage with access control.
+- Do not train third-party models with private wardrobe data.
+- Clearly disclose when external AI services are used.
+- Retain chat and image data only for the period disclosed to the user.
+
+
+8. TECH STACK
+
+- Backend: Node.js with TypeScript
+- Web/Mobile UI: React or Vue with Ionic Capacitor
+- Primary database: PostgreSQL
+- Search and recommendation cache: Redis
+- AI provider: Gemini API
+- Image storage: Secure object storage such as S3-compatible storage
+- Authentication: Secure provider or token-based authentication
+- Scheduled jobs: Notification and weekly planning worker
+- Optional vector search: PostgreSQL pgvector
+
+PostgreSQL should store the structured application data. Redis should be limited
+to cache and short-lived jobs. Clothing photos and inspiration images should be
+stored in object storage rather than in relational database rows.
+
+
+9. DATABASE MODEL
+
+Minimum entities:
+
+- users
+- style_profiles
+- wardrobe_items
+- item_images
+- outfit_plans
+- outfit_items
+- occasions
+- inspiration_boards
+- inspiration_images
+- preference_signals
+- purchase_wishlist
+- donation_items
+- notifications
+- chat_sessions
+- chat_messages
+- scheduled_jobs
+- audit_log
+
+Recommended relations:
+
+- A user has one style profile and many wardrobe items.
+- A wardrobe item can have many images and many outfit-plan entries.
+- An outfit plan belongs to a user and can contain many wardrobe items.
+- A user can have many inspiration boards and inspiration images.
+- A chat session belongs to a user and contains many messages.
+- Donation, alteration, and purchase decisions should reference the source item
+  and store the user-confirmed outcome.
+
+Indexes should cover user ID, plan date, item status, occasion, notification time,
+and image or preference lookups. Sensitive profile fields should be access-controlled
+and encrypted when required by the hosting or privacy policy.
+
+
+10. API FUNCTIONALITY
+
+- Authentication and account management
+- Profile and preference management
+- Wardrobe item CRUD operations
+- Image upload and item analysis
+- Occasion and mood submission
+- Weekly plan generation
+- Outfit accept, reject, swap, and reschedule actions
+- Chat conversation endpoints
+- Inspiration board and image management
+- Purchase wishlist and purchase tracking
+- Clothing donation, recycling, alteration, and status decisions
+- Notification preferences and schedule management
+- Backup export and account deletion
+
+All external-facing endpoints should be authenticated, validated, rate-limited,
+and logged without storing unnecessary private text or image content.
+
+
+11. PERFORMANCE AND RELIABILITY
+
+- Support image processing asynchronously.
+- Cache stable wardrobe and style-profile summaries.
+- Generate weekly plans in a background job.
+- Retry failed AI requests with bounded attempts.
+- Prevent duplicate notification sends.
+- Display partial results instead of failing the whole plan when optional data is
+  unavailable.
+- Define reasonable timeouts for Gemini API requests.
+- Add fallbacks for weather, calendar, and image-analysis failures.
+
+
+12. MVP SCOPE
+
+Version 1 should include:
+
+- Account creation and authentication
+- Basic style profile
+- Clothing photo upload
+- Item metadata editing
+- Weekly outfit generation
+- Accept/reject and replacement actions
+- Occasion and mood selection
+- Basic Gemini conversation
+- Daily and weekly notifications
+- Donation and discard suggestions
+- Backup and account deletion
+
+Postpone until later:
+
+- Advanced 3D body modeling
+- Virtual try-on
+- Automatic clothing alteration booking
+- Social styling
+- Marketplace integration
+- Full fashion-trend scraping
+- Brand-level automatic availability checks
+
+
+13. ACCEPTANCE CRITERIA
+
+- A user can upload and label at least 20 wardrobe items.
+- A generated week contains a plan for every selected day.
+- The system asks for or accepts an occasion before planning occasion-specific wear.
+- Rejected items do not immediately remain in the same day's next recommendation.
+- The system explains why a recommendation was chosen.
+- The user can reschedule or replace an outfit.
+- A purchase recommendation includes the reason and useful wardrobe matches.
+- Unwanted-item disposal always requires user confirmation.
+- The user can export and delete their account data.
+- Daily notifications respect quiet hours and user preferences.
+- A failed AI request does not corrupt or delete existing wardrobe data.
+
+
+14. OPEN DECISIONS
+
+- Choose React or Vue as the primary UI framework.
+- Choose a hosting provider for PostgreSQL and object storage.
+- Decide whether schedule and planning use timezone-aware or local dates.
+- Define the confidence threshold for automatic clothing attribute detection.
+- Decide whether inspiration images may be imported from external platforms.
+- Define supported image formats and upload limits.
+- Establish the retention period for chat messages and uploaded images.
