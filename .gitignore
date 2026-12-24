@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+dist/
+coverage/
+*.log
+.DS_Store
+gemini credentials.txt
+**/build/
+.gradle/
+local.properties
+google-services.json
